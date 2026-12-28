@@ -44,6 +44,10 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 
 This creates `better-icon-tasks.plasmoid`.
 
+### Why the minimum version says 6.6
+
+The widget needs Plasma 6.8. But the widget list in Plasma 6.8 compares against a fixed 6.6 instead of the version that is running, so it calls every widget that asks for more "unsupported".
+
 ### Why `X-Plasma-RootPath` ends in `.so`
 
 The widget uses types that are compiled into Plasma's own task manager, and those only exist once its library is loaded. `X-Plasma-RootPath` in `metadata.json` makes Plasma load it. Without the `.so`, Plasma would also use the QML files inside that library and ignore the ones in this package. With it, the library is still found, but the files are not. Please do not remove it.

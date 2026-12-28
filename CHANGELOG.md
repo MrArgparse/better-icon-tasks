@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.3
+
+- Plasma's widget list no longer calls the widget unsupported
+
 ## 1.2.2
 
 - Fixed the widget failing to load after a restart with 'module "plasma.applet.org.kde.plasma.taskmanager" is not installed'
