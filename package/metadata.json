@@ -20,10 +20,11 @@
         "Id": "io.github.mrargparse.bettericontasks",
         "License": "GPL-2.0+",
         "Name": "Better Icon Tasks",
-        "Version": "1.2.1",
+        "Version": "1.2.2",
         "Website": "https://github.com/MrArgparse/better-icon-tasks"
     },
     "X-Plasma-API-Minimum-Version": "6.8",
+    "X-Plasma-RootPath": "org.kde.plasma.taskmanager.so",
     "X-Plasma-Provides": [
         "org.kde.plasma.multitasking"
     ]

@@ -44,6 +44,10 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 
 This creates `better-icon-tasks.plasmoid`.
 
+### Why `X-Plasma-RootPath` ends in `.so`
+
+The widget uses types that are compiled into Plasma's own task manager, and those only exist once its library is loaded. `X-Plasma-RootPath` in `metadata.json` makes Plasma load it. Without the `.so`, Plasma would also use the QML files inside that library and ignore the ones in this package. With it, the library is still found, but the files are not. Please do not remove it.
+
 ## Credits and license
 
 Based on the task manager from [plasma-desktop](https://invent.kde.org/plasma/plasma-desktop) by Eike Hein, Kai Uwe Broulik, Nate Graham and other KDE contributors. The authors are listed at the top of each file. This project is not affiliated with KDE.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Fixed the widget failing to load after a restart with 'module "plasma.applet.org.kde.plasma.taskmanager" is not installed'
+
 ## 1.2.1
 
 - The sound badge also shows up for short clips that loop, and stays steady while they do
