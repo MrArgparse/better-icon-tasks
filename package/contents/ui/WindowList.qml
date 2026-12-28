@@ -46,7 +46,6 @@ PlasmaComponents3.ScrollView {
     readonly property bool canReorder: tasksModel.sortMode === TaskManager.TasksModel.SortManual && count > 1
 
     property real textWidth: 0
-    property var titles: [] // of all windows in the list
 
     implicitWidth: Math.ceil(Math.min(maximumWidth, Math.max(groupTask?.width ?? 0,
         frameMargins.left + iconSize + textSpacing + textWidth + frameMargins.right
@@ -67,39 +66,12 @@ PlasmaComponents3.ScrollView {
     }
 
     function measureText(): void {
-        const newTitles = [];
-        for (let i = 0; i < view.count; ++i) {
-            newTitles.push(tasksModel.data(childIndex(i), Qt.DisplayRole) ?? "");
-        }
-        titles = newTitles;
-
         let widest = 0;
-        for (let i = 0; i < Math.min(newTitles.length, 50); ++i) {
-            textMetrics.text = newTitles[i];
+        for (let i = 0; i < Math.min(view.count, 50); ++i) {
+            textMetrics.text = tasksModel.data(childIndex(i), Qt.DisplayRole) ?? "";
             widest = Math.max(widest, textMetrics.advanceWidth);
         }
         textWidth = Math.ceil(widest) + 1;
-    }
-
-    // Firefox plays everything from one process, but names each stream after its tab:
-    // "Some video - YouTube" belongs to "Some video - YouTube — Mozilla Firefox".
-    function titleMatches(title: string, streamName: string): bool {
-        const simplify = text => text.replace(/\s+/g, " ").trim(); // as KWin does with titles
-        const name = simplify(streamName);
-        const full = simplify(title);
-        return name !== "" && (full === name || [" — ", " – ", " - "].some(dash => full.startsWith(name + dash)));
-    }
-
-    // Narrows down the streams of an app to those of one of its windows. A stream that
-    // fits no title (a tab in the background, say) could be from any window, so windows
-    // without a stream of their own keep it.
-    function streamsOfWindow(streams: var, title: string): var {
-        if (single || titles.length < 2) {
-            return streams;
-        }
-        const own = streams.filter(stream => titleMatches(title, stream.name));
-        return own.length > 0 ? own
-            : streams.filter(stream => !titles.some(other => titleMatches(other, stream.name)));
     }
 
     // A timer rather than Qt.callLater, because it goes away with the list

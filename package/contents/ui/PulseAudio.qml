@@ -122,15 +122,11 @@ QtObject {
             required property var model
             onPidChanged: Qt.callLater(pulseAudio.streamsChanged)
             onPortalAppIdChanged: Qt.callLater(pulseAudio.streamsChanged)
-            onNameChanged: Qt.callLater(pulseAudio.streamsChanged)
             readonly property int pid: model.Client?.properties["application.process.id"] ?? 0
             // Determined on demand.
             property int parentPid: -1
             readonly property string appName: model.Client?.properties["application.name"] ?? ""
             readonly property string portalAppId: model.Client?.properties["pipewire.access.portal.app_id"] ?? ""
-            // Set by the application. Browsers may use the title of the tab.
-            readonly property string name: model.Name ?? ""
-
             // The sound server takes a moment to confirm a change, so show what was
             // asked for until it does: 1 = mute, 0 = unmute, -1 = nothing pending.
             property int pendingMute: -1

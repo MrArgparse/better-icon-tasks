@@ -1,9 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- The sound badge appears right away for media players, and after one second for other sounds, so that notifications do not flash it
+- Muting one Firefox window mutes all of them again. Telling them apart only worked for the tab in front, which was confusing
+
 ## 1.1.0
 
 - In the window list, Firefox windows only show the speaker when their own tab is playing, where Firefox names the tab
-- The sound badge appears right away
 - Muting and unmuting shows right away, without waiting for the sound server
 
 ## 1.0.0

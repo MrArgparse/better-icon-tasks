@@ -40,8 +40,7 @@ Item {
 
     function updateAudioStreams(): void {
         // pulseAudio lives in main.qml. Plasma-PA might not be available
-        const streams = pulseAudio.item?.streamsForWindow(appId, pid, appName) ?? [];
-        audioStreams = list.streamsOfWindow(streams, title);
+        audioStreams = pulseAudio.item?.streamsForWindow(appId, pid, appName) ?? [];
     }
     function toggleMuted(): void {
         const mute = !muted;
@@ -55,12 +54,6 @@ Item {
         target: pulseAudio.item
         ignoreUnknownSignals: true
         function onStreamsChanged(): void {
-            row.updateAudioStreams();
-        }
-    }
-    Connections {
-        target: row.list
-        function onTitlesChanged(): void {
             row.updateAudioStreams();
         }
     }

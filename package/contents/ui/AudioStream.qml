@@ -12,6 +12,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
+import org.kde.plasma.private.mpris as Mpris
 
 Item {
     id: audioStreamIconBox
@@ -29,12 +30,53 @@ Item {
 
     activeFocusOnTab: true
 
+    // Media players tell Plasma that they are playing, so their badge shows up right away.
+    // Any other sound could be a short one, like a notification, and has to last for
+    // a moment first. Otherwise the badge would flash.
+    readonly property int shortSoundDuration: 1000
+    property bool confirmed: false
+
+    function isMediaPlaying(): bool {
+        return task.audioStreams.some(stream => !stream.corked && [stream.pid, stream.parentPid, task.pid].some(pid =>
+            pid > 0 && mpris2Source.playerForLauncherUrl(task.model.LauncherUrlWithoutIcon, pid)?.playbackStatus === Mpris.PlaybackStatus.Playing));
+    }
+
+    // Asks repeatedly, because players may announce it slightly after the sound starts
+    Timer {
+        property int elapsed: 0
+        interval: 50
+        repeat: true
+        triggeredOnStart: true
+        running: !audioStreamIconBox.confirmed && (task.playingAudio || task.muted)
+        onRunningChanged: elapsed = 0
+        onTriggered: {
+            if (elapsed >= audioStreamIconBox.shortSoundDuration || audioStreamIconBox.isMediaPlaying()) {
+                audioStreamIconBox.confirmed = true;
+            }
+            elapsed += interval;
+        }
+    }
+
+    // Start over once the badge is gone, not on every short pause
+    onVisibleChanged: {
+        if (!visible) {
+            confirmed = false;
+        }
+    }
+
+    // No need to wait if the app was already playing, such as after switching desktops
+    Component.onCompleted: {
+        if (!task.delayAudioStreamIndicator) {
+            confirmed = true;
+        }
+    }
+
     // Using States rather than a simple Behavior we can apply different transitions,
     // which allows us to delay showing the icon but hide it instantly still.
     states: [
         State {
             name: "playing"
-            when: task.playingAudio && !task.muted
+            when: audioStreamIconBox.confirmed && task.playingAudio && !task.muted
             PropertyChanges {
                 audioStreamIconBox.opacity: 1
                 audioStreamIcon.source: "audio-volume-high-symbolic" + (Application.layoutDirection === Qt.RightToLeft ? "-rtl" : "")
@@ -42,7 +84,7 @@ Item {
         },
         State {
             name: "muted"
-            when: task.muted
+            when: audioStreamIconBox.confirmed && task.muted
             PropertyChanges {
                 audioStreamIconBox.opacity: 1
                 audioStreamIcon.source: "audio-volume-muted-symbolic" + (Application.layoutDirection === Qt.RightToLeft ? "-rtl" : "")
@@ -51,30 +93,6 @@ Item {
     ]
 
     transitions: [
-        Transition {
-             from: ""
-             to: "playing"
-             SequentialAnimation {
-                 // Shown right away. Plasma waits 2000 ms here, to not flash it for brief sounds.
-                 PauseAnimation {
-                     duration: 0
-                 }
-                 NumberAnimation {
-                     property: "opacity"
-                     duration: 0
-                 }
-             }
-        },
-        Transition {
-             from: ""
-             to: "muted"
-             SequentialAnimation {
-                 NumberAnimation {
-                     property: "opacity"
-                     duration: Kirigami.Units.longDuration
-                 }
-             }
-        },
         Transition {
              to: ""
              SequentialAnimation {
