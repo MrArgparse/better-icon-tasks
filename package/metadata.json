@@ -1,0 +1,30 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MrArgparse"
+            }
+        ],
+        "OtherContributors": [
+            {
+                "Name": "Eike Hein and the KDE community",
+                "Task": "Original Icons-Only Task Manager"
+            }
+        ],
+        "BugReportUrl": "https://github.com/MrArgparse/better-icon-tasks/issues",
+        "Category": "Windows and Tasks",
+        "Description": "Icons-only task manager with window counts and one consistent window list",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-windows",
+        "Id": "io.github.mrargparse.bettericontasks",
+        "License": "GPL-2.0+",
+        "Name": "Better Icon Tasks",
+        "Version": "1.0.0",
+        "Website": "https://github.com/MrArgparse/better-icon-tasks"
+    },
+    "X-Plasma-API-Minimum-Version": "6.8",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.multitasking"
+    ]
+}

@@ -1,0 +1,16 @@
+An icons-only task manager for Plasma 6.8, based on Plasma's own.
+
+What is different:
+- Grouped icons show how many windows are open, instead of a "+"
+- Hovering an icon and clicking a group show the same window list
+- Close, mute and reorder windows straight from the list
+- A clearer sound badge on the icon; click it to mute
+- The sound badge also works for groups of apps like SMPlayer, where each window is a separate process
+
+Made for Plasma 6.8. It uses private parts of Plasma's task manager, so a new Plasma release may break it until it is updated.
+
+To use it: right-click your task manager, choose "Show Alternatives…" and pick Better Icon Tasks.
+
+Based on the Icons-Only Task Manager by Eike Hein and other KDE contributors. GPL-2.0-or-later. Not affiliated with KDE.
+
+Source and bug reports: https://github.com/MrArgparse/better-icon-tasks
