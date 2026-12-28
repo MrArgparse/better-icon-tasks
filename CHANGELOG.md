@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- The sound badge also shows up for short clips that loop, and stays steady while they do
+- Sounds that do not come from a media player now have to last 1.5 seconds, because many notification sounds are longer than one second
+
 ## 1.2.0
 
 - The sound badge appears right away for media players, and after one second for other sounds, so that notifications do not flash it

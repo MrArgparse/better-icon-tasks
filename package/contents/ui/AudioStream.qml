@@ -30,10 +30,12 @@ Item {
 
     activeFocusOnTab: true
 
-    // Media players tell Plasma that they are playing, so their badge shows up right away.
-    // Any other sound could be a short one, like a notification, and has to last for
-    // a moment first. Otherwise the badge would flash.
-    readonly property int shortSoundDuration: 1000
+    // The badge appears as soon as the sound is known not to be a short one, like a
+    // notification, which would only make it flash. Media players tell Plasma that they
+    // are playing, so that is right away. Any other sound has to last for a moment.
+    readonly property int shortSoundDuration: 1500 // most of Plasma's own sounds are shorter
+    // Silence up to this long is a gap within the same sound, as in a clip that loops
+    readonly property int longestGap: Application.styleHints.mouseDoubleClickInterval
     property bool confirmed: false
 
     function isMediaPlaying(): bool {
@@ -43,12 +45,12 @@ Item {
 
     // Asks repeatedly, because players may announce it slightly after the sound starts
     Timer {
+        id: soundTimer
         property int elapsed: 0
         interval: 50
         repeat: true
         triggeredOnStart: true
         running: !audioStreamIconBox.confirmed && (task.playingAudio || task.muted)
-        onRunningChanged: elapsed = 0
         onTriggered: {
             if (elapsed >= audioStreamIconBox.shortSoundDuration || audioStreamIconBox.isMediaPlaying()) {
                 audioStreamIconBox.confirmed = true;
@@ -57,11 +59,21 @@ Item {
         }
     }
 
-    // Start over once the badge is gone, not on every short pause
-    onVisibleChanged: {
-        if (!visible) {
-            confirmed = false;
+    // Start over after a real silence, and only once the badge has faded out
+    Timer {
+        interval: audioStreamIconBox.longestGap + (audioStreamIconBox.confirmed ? Kirigami.Units.longDuration : 0)
+        running: !task.playingAudio && !task.muted
+        onTriggered: {
+            audioStreamIconBox.confirmed = false;
+            soundTimer.elapsed = 0;
         }
+    }
+
+    // Some apps open a new stream for every sound or loop, so stay around for a while
+    Timer {
+        interval: audioStreamIconBox.longestGap + 1000
+        running: !task.hasAudioStream
+        onTriggered: task.removeAudioStreamIcon()
     }
 
     // No need to wait if the app was already playing, such as after switching desktops
@@ -93,12 +105,28 @@ Item {
     ]
 
     transitions: [
+        // Not needed for the looks, but these stop a fade out that is still running when
+        // the sound comes back
+        Transition {
+             to: "playing"
+             NumberAnimation {
+                 property: "opacity"
+                 duration: 0
+             }
+        },
+        Transition {
+             to: "muted"
+             NumberAnimation {
+                 property: "opacity"
+                 duration: 0
+             }
+        },
         Transition {
              to: ""
              SequentialAnimation {
                  PauseAnimation {
                      // don't trigger on double click fullscreen in video players
-                     duration: inPopup ? 0 : Application.styleHints.mouseDoubleClickInterval
+                     duration: inPopup ? 0 : audioStreamIconBox.longestGap
                  }
                 NumberAnimation {
                     property: "opacity"

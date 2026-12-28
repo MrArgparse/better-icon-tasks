@@ -255,12 +255,12 @@ PlasmaCore.ToolTipArea {
     }
 
     onHasAudioStreamChanged: {
-        const audioStreamIconActive = hasAudioStream && audioIndicatorsEnabled;
-        if (!audioStreamIconActive) {
-            if (audioStreamIcon !== null) {
-                audioStreamIcon.destroy();
-                audioStreamIcon = null;
-            }
+        if (!audioIndicatorsEnabled) {
+            removeAudioStreamIcon();
+            return;
+        }
+        // When the sound ends, the icon fades out and then removes itself
+        if (!hasAudioStream || audioStreamIcon !== null) {
             return;
         }
         // Create item on demand instead of using Loader to reduce memory consumption,
@@ -335,6 +335,13 @@ PlasmaCore.ToolTipArea {
         }
 
         task.audioStreams = Array.from(streams);
+    }
+
+    function removeAudioStreamIcon(): void {
+        if (audioStreamIcon !== null) {
+            audioStreamIcon.destroy();
+            audioStreamIcon = null;
+        }
     }
 
     function toggleMuted(): void {
