@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.5
+
+- Hovering an app with sound now shows the window list too, like every other app. The popup with media and volume controls is still available in the settings
+
 ## 1.2.4
 
 - Its own picture in Plasma's widget list

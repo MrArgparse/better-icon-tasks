@@ -83,7 +83,7 @@ KCMUtils.SimpleKCM {
         QQC2.CheckBox {
             id: tooltipControls
             Layout.fillWidth: true
-            text: i18ndc("plasma_applet_org.kde.plasma.taskmanager", "@option:check section General", "Show media and volume controls in tooltip")
+            text: i18ndc("plasma_applet_io.github.mrargparse.bettericontasks", "@option:check section General", "Show media and volume controls instead of the window list")
             checked: root.cfg_tooltipControls && root.plasmaPaAvailable
             onToggled: root.cfg_tooltipControls = checked
             enabled: root.plasmaPaAvailable

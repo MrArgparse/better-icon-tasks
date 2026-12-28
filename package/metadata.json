@@ -20,7 +20,7 @@
         "Id": "io.github.mrargparse.bettericontasks",
         "License": "GPL-2.0+",
         "Name": "Better Icon Tasks",
-        "Version": "1.2.4",
+        "Version": "1.2.5",
         "Website": "https://github.com/MrArgparse/better-icon-tasks"
     },
     "X-Plasma-API-Minimum-Version": "6.6",

@@ -129,7 +129,7 @@
     </entry>
     <entry name="tooltipControls" type="Bool">
       <label>Whether to show media and volume controls in the tooltip.</label>
-      <default>true</default>
+      <default>false</default>
     </entry>
     <entry name="fill" type="Bool">
       <label>Whether task manager should occupy all available space.</label>

@@ -33,7 +33,7 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 
 ## Good to know
 
-- Apps that are playing media show Plasma's media controls on hover. To always get the window list, turn off "Show media and volume controls in tooltip" in the settings.
+- To get Plasma's popup with a volume slider and playback buttons when hovering an app with sound, turn on "Show media and volume controls instead of the window list" in the settings.
 - Browsers play the sound of all their windows from one process, so every window shows the speaker and muting one mutes them all.
 - Media players show the sound badge right away. Other sounds have to last 1.5 seconds first, so that notifications do not flash it.
 - The list replaces window thumbnails, so the "Show small window previews" setting has little effect.
