@@ -1,5 +1,7 @@
 # Better Icon Tasks
 
+![Better Icon Tasks on a vertical panel, with its window list open](artwork/store-screenshot.png)
+
 An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only Task Manager.
 
 ## What is different

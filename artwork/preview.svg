@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- SPDX-FileCopyrightText: 2026 MrArgparse
+       SPDX-License-Identifier: GPL-2.0-or-later -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#1d2433"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06cf0"/><stop offset="1" stop-color="#7237c4"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1a1"/><stop offset="1" stop-color="#1f9d77"/></linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb74a"/><stop offset="1" stop-color="#ee7f22"/></linearGradient>
+    <g id="play"><rect width="64" height="64" rx="15" fill="url(#v)"/><path d="M24 17.500v29a2.500 2.500 0 0 0 3.800 2.100l23-14.500a2.500 2.500 0 0 0 0-4.200l-23-14.500a2.500 2.500 0 0 0-3.800 2.100z" fill="#fff"/></g>
+    <g id="spk"><path d="M-9 -3.500h5l6-5.500v18l-6-5.500h-5z"/><path d="M5.500 -5a7 7 0 0 1 0 10" fill="none" stroke-width="2.600" stroke-linecap="round"/></g>
+    <clipPath id="c"><rect x="8" y="8" width="240" height="240" rx="30"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect x="8" y="8" width="240" height="240" fill="url(#bg)"/>
+    <rect x="8" y="8" width="104" height="240" fill="#171b22"/>
+    <rect x="8" y="82" width="104" height="92" fill="#2b5f86"/>
+    <rect x="106" y="82" width="6" height="92" fill="#4db8f5"/>
+    <rect x="31" y="18" width="54" height="54" rx="13" fill="url(#g)"/>
+    <path d="M45 38h26M45 47h26M45 56h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="31" y="184" width="54" height="54" rx="13" fill="url(#o)"/>
+    <circle cx="58" cy="211" r="13" fill="none" stroke="#fff" stroke-width="6"/>
+  </g>
+  <use href="#play" x="26" y="96"/>
+  <!-- window count -->
+  <circle cx="30" cy="157" r="17" fill="#171b22" stroke="#4db8f5" stroke-width="3.500"/>
+  <text x="30" y="165.500" font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="bold" font-size="24" text-anchor="middle" fill="#fff">3</text>
+  <!-- sound -->
+  <circle cx="88" cy="99" r="17" fill="#171b22" stroke="#4db8f5" stroke-width="3.500"/>
+  <use href="#spk" x="87.500" y="99" fill="#fff" stroke="#fff"/>
+  <!-- window list -->
+  <rect x="122" y="72" width="118" height="112" rx="10" fill="#171b22" stroke="#46536a" stroke-width="2"/>
+  <rect x="127" y="111" width="108" height="34" rx="6" fill="#2b5f86"/>
+  <g transform="translate(133 81) scale(.34)"><use href="#play"/></g><g transform="translate(133 117) scale(.34)"><use href="#play"/></g><g transform="translate(133 153) scale(.34)"><use href="#play"/></g>
+  <g stroke="#dfe6ee" stroke-width="7" stroke-linecap="round"><path d="M166 92h54"/><path d="M166 128h30"/><path d="M166 164h42"/></g>
+  <use href="#spk" x="219" y="128" fill="#fff" stroke="#fff"/>
+</svg>

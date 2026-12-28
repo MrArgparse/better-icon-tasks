@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4
+
+- Its own picture in Plasma's widget list
+
 ## 1.2.3
 
 - Plasma's widget list no longer calls the widget unsupported
