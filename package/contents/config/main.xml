@@ -73,7 +73,7 @@
       <default>false</default>
     </entry>
     <entry name="showToolTips" type="Bool">
-      <label>Whether to show tooltips when hovering task buttons.</label>
+      <label>Whether to show window previews when hovering task buttons. If false, the window list is shown.</label>
       <default>true</default>
     </entry>
     <entry name="taskMaxWidth" type="Enum">
@@ -105,7 +105,7 @@
     </entry>
     <entry name="launchers" type="StringList">
       <label>The list of launcher tasks on the widget. Usually .desktop file or executable URLs. Special URLs such as preferred://browser that expand to default applications are supported.</label>
-      <default>applications:systemsettings.desktop,applications:org.kde.discover.desktop,preferred://filemanager,preferred://browser</default>
+      <default>applications:systemsettings.desktop,preferred://filemanager,preferred://browser</default>
     </entry>
     <entry name="middleClickAction" type="Enum">
       <label>What to do on middle-mouse click on a task button.</label>
@@ -129,7 +129,7 @@
     </entry>
     <entry name="tooltipControls" type="Bool">
       <label>Whether to show media and volume controls in the tooltip.</label>
-      <default>false</default>
+      <default>true</default>
     </entry>
     <entry name="fill" type="Bool">
       <label>Whether task manager should occupy all available space.</label>

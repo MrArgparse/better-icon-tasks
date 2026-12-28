@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- "Show small window previews" now decides what hovering shows, for every app: Plasma's thumbnails when it is on (the default, as in Plasma), or the window list when it is off
+- "Show media and volume controls in tooltip" works as in Plasma again: it adds the controls below the thumbnails, and never replaces the window list
+- Discover is no longer pinned by default
+
 ## 1.2.5
 
 - Hovering an app with sound now shows the window list too, like every other app. The popup with media and volume controls is still available in the settings

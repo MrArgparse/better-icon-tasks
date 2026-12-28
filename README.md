@@ -7,7 +7,8 @@ An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only 
 ## What is different
 
 - **Window count:** grouped icons show how many windows are open, instead of a "+".
-- **One window list:** hovering an icon and clicking a group show the same plain list. You can close windows, mute them and drag them into a different order from there.
+- **A better window list:** clicking a group opens a plain list of its windows. You can close them, mute them and drag them into a different order from there.
+- **The same list on hover, if you like:** turn off "Show small window previews when hovering over tasks" in the settings, and hovering shows that list for every app. Otherwise you get Plasma's own thumbnails and media controls.
 - **Clearer sound badge:** the speaker sits on the corner of the icon and lights up under the mouse. Click it to mute.
 - **Sound badge for every window in a group:** the speaker also shows up for apps that run each window as its own process, such as SMPlayer.
 
@@ -33,10 +34,8 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 
 ## Good to know
 
-- To get Plasma's popup with a volume slider and playback buttons when hovering an app with sound, turn on "Show media and volume controls instead of the window list" in the settings.
 - Browsers play the sound of all their windows from one process, so every window shows the speaker and muting one mutes them all.
 - Media players show the sound badge right away. Other sounds have to last 1.5 seconds first, so that notifications do not flash it.
-- The list replaces window thumbnails, so the "Show small window previews" setting has little effect.
 
 ## Build
 

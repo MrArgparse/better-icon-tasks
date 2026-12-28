@@ -66,9 +66,8 @@ Loader {
     active: !blockingUpdates && rootIndex !== undefined && ((parentTask && parentTask.containsMouse) || Window.visibility !== Window.Hidden)
     asynchronous: true
 
-    readonly property bool wantsMediaControls: Plasmoid.configuration.tooltipControls
-        && (!!playerData || (parentTask?.hasAudioStream ?? false))
-    readonly property bool showsWindowList: (isGroup || (isWin && !isLauncher)) && !wantsMediaControls
+    // Either the window list for every window, or Plasma's own tooltips with thumbnails
+    readonly property bool showsWindowList: !Plasmoid.configuration.showToolTips && (isGroup || (isWin && !isLauncher))
 
     sourceComponent: showsWindowList ? windowListToolTip : isGroup ? groupToolTip : singleTooltip
 
