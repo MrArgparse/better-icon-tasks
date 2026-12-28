@@ -32,7 +32,7 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 ## Good to know
 
 - Apps that are playing media show Plasma's media controls on hover. To always get the window list, turn off "Show media and volume controls in tooltip" in the settings.
-- Browsers play the sound of all their windows from one process, so muting one window mutes them all.
+- Browsers play the sound of all their windows from one process. Firefox names each sound after its tab, so the window list can tell which window is playing if that tab is the one in front. Otherwise, such as with a tab in the background or a private window, every window shows the speaker and muting one can mute the others.
 - The list replaces window thumbnails, so the "Show small window previews" setting has little effect.
 
 ## Build

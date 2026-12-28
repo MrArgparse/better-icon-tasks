@@ -55,13 +55,13 @@ Item {
              from: ""
              to: "playing"
              SequentialAnimation {
-                 // Delay showing the play indicator so we don't flash it for brief sounds.
+                 // Shown right away. Plasma waits 2000 ms here, to not flash it for brief sounds.
                  PauseAnimation {
-                     duration: !task.delayAudioStreamIndicator || inPopup ? 0 : 500
+                     duration: 0
                  }
                  NumberAnimation {
                      property: "opacity"
-                     duration: Kirigami.Units.longDuration
+                     duration: 0
                  }
              }
         },

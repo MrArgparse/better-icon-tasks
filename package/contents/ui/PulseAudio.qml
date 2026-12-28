@@ -122,21 +122,44 @@ QtObject {
             required property var model
             onPidChanged: Qt.callLater(pulseAudio.streamsChanged)
             onPortalAppIdChanged: Qt.callLater(pulseAudio.streamsChanged)
+            onNameChanged: Qt.callLater(pulseAudio.streamsChanged)
             readonly property int pid: model.Client?.properties["application.process.id"] ?? 0
             // Determined on demand.
             property int parentPid: -1
             readonly property string appName: model.Client?.properties["application.name"] ?? ""
             readonly property string portalAppId: model.Client?.properties["pipewire.access.portal.app_id"] ?? ""
-            readonly property bool muted: model.Muted
+            // Set by the application. Browsers may use the title of the tab.
+            readonly property string name: model.Name ?? ""
+
+            // The sound server takes a moment to confirm a change, so show what was
+            // asked for until it does: 1 = mute, 0 = unmute, -1 = nothing pending.
+            property int pendingMute: -1
+            readonly property bool serverMuted: model.Muted
+            readonly property bool muted: pendingMute === -1 ? serverMuted : pendingMute === 1
+            onServerMutedChanged: {
+                if (serverMuted === (pendingMute === 1)) {
+                    pendingMute = -1;
+                }
+            }
+            // In case the sound server never confirms it
+            readonly property Timer pendingMuteTimer: Timer {
+                interval: 1000
+                onTriggered: delegate.pendingMute = -1
+            }
+            function requestMute(mute: bool): void {
+                pendingMute = mute ? 1 : 0;
+                pendingMuteTimer.restart();
+                model.Muted = mute;
+            }
             // whether there is nothing actually going on on that stream
             readonly property bool corked: model.Corked
             readonly property int volume: model.Volume
 
             function mute(): void {
-                model.Muted = true;
+                requestMute(true);
             }
             function unmute(): void {
-                model.Muted = false;
+                requestMute(false);
             }
         }
 
