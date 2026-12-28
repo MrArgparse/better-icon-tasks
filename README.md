@@ -66,6 +66,8 @@ The widget uses types that are compiled into Plasma's own task manager, and thos
 
 ## Credits and license
 
+Made by [MrArgparse](https://github.com/MrArgparse) together with [Claude](https://claude.com), an AI model by Anthropic. Much of the code that differs from Plasma's original was written by Claude. MrArgparse decided what it should do and tested it on Plasma 6.8.
+
 Based on the task manager from [plasma-desktop](https://invent.kde.org/plasma/plasma-desktop) by Eike Hein, Kai Uwe Broulik, Nate Graham and other KDE contributors. The authors are listed at the top of each file. This project is not affiliated with KDE.
 
 GPL-2.0-or-later. Some files are LGPL-2.0-or-later, as marked in each file. See [LICENSES](LICENSES).
