@@ -1,16 +1,27 @@
 # Better Icon Tasks
 
-![Better Icon Tasks on a vertical panel, with its window list open](artwork/store-screenshot.png)
-
 An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only Task Manager.
 
-## What is different
+**[Get it from the KDE Store](https://store.kde.org/p/2385606/)** or from the [releases page](https://github.com/MrArgparse/better-icon-tasks/releases/latest).
 
-- **Window count:** grouped icons show how many windows are open, instead of a "+".
-- **A better window list:** clicking a group opens a plain list of its windows. You can close them, mute them and drag them into a different order from there.
-- **The same list on hover, if you like:** turn off "Show small window previews when hovering over tasks" in the settings, and hovering shows that list for every app. Otherwise you get Plasma's own thumbnails and media controls.
-- **Clearer sound badge:** the speaker sits on the corner of the icon and lights up under the mouse. Click it to mute.
-- **Sound badge for every window in a group:** the speaker also shows up for apps that run each window as its own process, such as SMPlayer.
+![Better Icon Tasks on a vertical panel: the window list on the left, thumbnails on the right](artwork/preview.png)
+
+## Main features
+
+1. **See how many windows are open.** Grouped icons show the number of open windows, like in Xfce, instead of just a "+".
+2. **One consistent window list.** In Plasma's own widget, with window previews turned off, hovering over a group shows one kind of list and clicking it can show another, with a different look and different controls. Here, both show exactly the same list.
+3. **A more compact list.** The rows take up less space, and each one has a close button.
+
+Also different:
+
+- Clicking a group opens the list by default.
+- A clearer sound badge that appears sooner. Click it to mute.
+- The sound badge also works for groups of apps like SMPlayer, where each window is a separate process.
+- Discover is not pinned by default.
+
+Prefer thumbnails? They are on by default and work as in Plasma, with media controls below them. To get the window list on hover instead, turn off "Show small window previews when hovering over tasks" in the settings.
+
+Just like in Plasma's own, you can drag icons on the panel and windows in the list to reorder them, and mute single windows from the list.
 
 ## Requirements
 
@@ -18,7 +29,7 @@ Plasma 6.8. The widget is based on the 6.8.4 source and uses private parts of Pl
 
 ## Install
 
-Download the `.plasmoid` file from the releases page, then run:
+Download the `.plasmoid` file from the [KDE Store](https://store.kde.org/p/2385606/) or the [releases page](https://github.com/MrArgparse/better-icon-tasks/releases/latest), then run this in the folder where you saved it:
 
 ```sh
 kpackagetool6 -t Plasma/Applet -i better-icon-tasks.plasmoid
