@@ -19,7 +19,7 @@ Made for Plasma 6.8. It uses private parts of Plasma's task manager, so a new Pl
 
 To use it: right-click your task manager, choose "Show Alternatives…" and pick Better Icon Tasks. This keeps your pinned apps. You can also add it from "Add Widgets…".
 
-Much of the new code was written with help from Claude, an AI model by Anthropic.
+Created, designed and directed by MrArgparse. Coding sidekick: Claude, an AI model by Anthropic, which wrote parts of the new code.
 
 Based on the Icons-Only Task Manager by Eike Hein and other KDE contributors. GPL-2.0-or-later. Not affiliated with KDE.
 

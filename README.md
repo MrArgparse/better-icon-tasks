@@ -68,7 +68,7 @@ The widget uses types that are compiled into Plasma's own task manager, and thos
 
 Created, designed and directed by [MrArgparse](https://github.com/MrArgparse), who wanted a better taskbar, decided how every part of it should work, and put each version through its paces on a real Plasma 6.8 desktop until it was right.
 
-Coding sidekick: [Claude](https://claude.com), an AI model by Anthropic, which wrote much of the new code.
+Coding sidekick: [Claude](https://claude.com), an AI model by Anthropic, which wrote parts of the new code.
 
 Based on the task manager from [plasma-desktop](https://invent.kde.org/plasma/plasma-desktop) by Eike Hein, Kai Uwe Broulik, Nate Graham and other KDE contributors. The authors are listed at the top of each file. This project is not affiliated with KDE.
 
