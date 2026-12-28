@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Its own picture also shows in the "Show Alternatives…" menu
+
 ## 1.3.0
 
 - "Show small window previews" now decides what hovering shows, for every app: Plasma's thumbnails when it is on (the default, as in Plasma), or the window list when it is off

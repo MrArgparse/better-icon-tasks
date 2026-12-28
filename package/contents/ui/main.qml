@@ -47,6 +47,9 @@ PlasmoidItem {
 
     preferredRepresentation: fullRepresentation
 
+    // The one in metadata.json is a file in this package, which only some parts of Plasma can load
+    Plasmoid.icon: "preferences-system-windows"
+
     Plasmoid.constraintHints: Plasmoid.CanFillArea
 
     Plasmoid.onUserConfiguringChanged: {
