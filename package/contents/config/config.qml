@@ -17,6 +17,11 @@ ConfigModel {
          source: "ConfigAppearance.qml"
     }
     ConfigCategory {
+         name: i18nc("@title:group for configuration dialog page", "Badges")
+         icon: "preferences-desktop-notification-bell"
+         source: "ConfigBadges.qml"
+    }
+    ConfigCategory {
          name: i18ndc("plasma_applet_org.kde.plasma.taskmanager", "@title:group for configuration dialog page", "Behavior")
          icon: "preferences-desktop"
          source: "ConfigBehavior.qml"

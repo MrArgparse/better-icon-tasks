@@ -16,7 +16,7 @@ An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only 
 
 Also different:
 
-- Open windows, unread messages and sound each have a badge in their own corner, so they do not cover each other. You can choose the corners in the settings, under Appearance.
+- Open windows, unread messages and sound each have a badge in their own corner, so they do not cover each other. You can choose their corners and colors in the settings, under Badges.
 - Clicking a group opens the list by default.
 - A clearer sound badge that appears sooner. Click it to mute.
 - The sound badge also works for groups of apps like SMPlayer, where each window is a separate process.

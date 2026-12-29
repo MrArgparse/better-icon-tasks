@@ -74,6 +74,22 @@ PlasmaCore.ToolTipArea {
     readonly property int badgeSize: Math.max(13, Math.round(Math.min(iconBox.width, iconBox.height) * 0.42))
     // How far they stick out above and below the icon. More on thin panels, where two would not fit otherwise.
     readonly property int badgeOverhang: Math.max(2, Math.ceil(badgeSize - iconBox.height / 2))
+    // Every badge is a circle of the same size, and only gets wider if its number needs the room
+    readonly property real badgePadding: badgeSize * 0.2
+    function badgeWidth(textWidth: real): real {
+        return Math.max(badgeSize, Math.ceil(textWidth + badgePadding));
+    }
+    // Colors chosen in the settings. They are empty to follow the theme.
+    function badgeColor(chosen: string, automatic: color): color {
+        return chosen ? Qt.color(chosen) : automatic;
+    }
+    function badgeContentColor(chosen: string, chosenFill: string, automatic: color): color {
+        if (chosen || !chosenFill) {
+            return badgeColor(chosen, automatic);
+        }
+        // Stays readable if only the fill was chosen
+        return Kirigami.ColorUtils.brightnessForColor(Qt.color(chosenFill)) === Kirigami.ColorUtils.Dark ? "#fcfcfc" : "#202326";
+    }
     property Item windowCountBadge: null // set by GroupExpanderOverlay.qml
 
     // Position in iconBox. Corners: 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right

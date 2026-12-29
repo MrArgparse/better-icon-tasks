@@ -31,12 +31,12 @@ Item {
     }
 
     function badgeWidth(text: string): real {
-        return Math.max(task.badgeSize, Math.ceil(metrics.advanceWidth(text) + task.badgeSize * 0.3));
+        return task.badgeWidth(metrics.advanceWidth(text));
     }
 
     // How much smaller the text has to be to fit
     function textScale(text: string): real {
-        return badgeWidth(text) <= availableWidth ? 1 : (availableWidth - task.badgeSize * 0.3) / metrics.advanceWidth(text);
+        return badgeWidth(text) <= availableWidth ? 1 : (availableWidth - task.badgePadding) / metrics.advanceWidth(text);
     }
 
     function fullText(): string {
@@ -116,16 +116,16 @@ Item {
         height: task.badgeSize
         width: Math.max(height, Math.min(root.badgeWidth(text), root.availableWidth))
         radius: height / 2
-        color: Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.activeTextColor, 0.2)
+        color: task.badgeColor(Plasmoid.configuration.unreadFillColor, Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.activeTextColor, 0.2))
         border.width: 1
-        border.color: Kirigami.Theme.activeTextColor
+        border.color: task.badgeColor(Plasmoid.configuration.unreadOutlineColor, Kirigami.Theme.activeTextColor)
 
         Text {
             id: label
             anchors.centerIn: parent
             text: badgeRect.text
             textFormat: Text.PlainText
-            color: Kirigami.Theme.textColor
+            color: task.badgeContentColor(Plasmoid.configuration.unreadContentColor, Plasmoid.configuration.unreadFillColor, Kirigami.Theme.textColor)
             font.family: Kirigami.Theme.defaultFont.family
             font.pixelSize: Math.floor(metrics.font.pixelSize * root.textScale(text))
             font.bold: true

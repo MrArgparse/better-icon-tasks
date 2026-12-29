@@ -25,7 +25,7 @@ Rectangle {
     Component.onCompleted: task.windowCountBadge = badge
 
     height: task.badgeSize
-    width: Math.max(height, Math.ceil(number.implicitWidth + height * 0.2))
+    width: task.badgeWidth(metrics.advanceWidth(number.text))
     radius: height / 2
 
     // Dark with a light number in every theme, and without the accent color of the unread
@@ -36,16 +36,21 @@ Rectangle {
     readonly property bool useBackground: darkTheme && !grayAccent
     readonly property color numberColor: useBackground ? Kirigami.Theme.textColor : Kirigami.Theme.backgroundColor
 
-    color: useBackground ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor
+    color: task.badgeColor(Plasmoid.configuration.windowCountFillColor, useBackground ? Kirigami.Theme.backgroundColor : Kirigami.Theme.textColor)
     border.width: 1
-    border.color: numberColor
+    border.color: task.badgeColor(Plasmoid.configuration.windowCountOutlineColor, numberColor)
+
+    FontMetrics {
+        id: metrics
+        font: number.font
+    }
 
     Text {
         id: number
         anchors.centerIn: parent
         text: badge.windowCount > 99 ? "99+" : badge.windowCount
         textFormat: Text.PlainText
-        color: badge.numberColor
+        color: task.badgeContentColor(Plasmoid.configuration.windowCountContentColor, Plasmoid.configuration.windowCountFillColor, badge.numberColor)
         font.family: Kirigami.Theme.defaultFont.family
         font.pixelSize: Math.round(badge.height * 0.72)
         font.bold: true

@@ -167,6 +167,42 @@
       <label>Corner of the icon for the number of unread messages, numbered as in windowCountCorner.</label>
       <default>1</default>
     </entry>
+    <entry name="windowCountFillColor" type="String">
+      <label>Fill color of the number of open windows. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="windowCountOutlineColor" type="String">
+      <label>Outline color of the number of open windows. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="windowCountContentColor" type="String">
+      <label>Number or symbol color of the number of open windows. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="unreadFillColor" type="String">
+      <label>Fill color of the number of unread messages. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="unreadOutlineColor" type="String">
+      <label>Outline color of the number of unread messages. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="unreadContentColor" type="String">
+      <label>Number or symbol color of the number of unread messages. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="soundFillColor" type="String">
+      <label>Fill color of the sound badge. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="soundOutlineColor" type="String">
+      <label>Outline color of the sound badge. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
+    <entry name="soundContentColor" type="String">
+      <label>Number or symbol color of the sound badge. Empty = follow the theme.</label>
+      <default></default>
+    </entry>
   </group>
 
 </kcfg>

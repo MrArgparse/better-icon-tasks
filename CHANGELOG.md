@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- The fill, outline and number or symbol color of each badge can be chosen in the settings. Colors that are not chosen follow the theme and accent color, as before
+- The badge settings, including the corners, have their own page called Badges
+- Badges with the same number of digits have exactly the same size
+
 ## 1.4.0
 
 - The window count has its own colors (dark with a light number and border, or the reverse where a gray accent color would make it look like the unread badge), so it no longer looks like a number of unread messages

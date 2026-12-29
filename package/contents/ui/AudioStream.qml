@@ -160,9 +160,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: hoverHandler.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
+        color: hoverHandler.hovered ? Kirigami.Theme.highlightColor : task.badgeColor(Plasmoid.configuration.soundFillColor, Kirigami.Theme.backgroundColor)
         border.width: 1
-        border.color: Kirigami.Theme.highlightColor
+        border.color: task.badgeColor(Plasmoid.configuration.soundOutlineColor, Kirigami.Theme.highlightColor)
     }
 
     PlasmaExtras.Highlight {
@@ -178,6 +178,8 @@ Item {
         // Need audio indicator twice, to keep iconBox in the center.
         source: "audio-volume-high-symbolic" + (Application.layoutDirection === Qt.RightToLeft ? "-rtl" : "")
         selected: tapHandler.pressed
+        isMask: Plasmoid.configuration.soundContentColor !== "" || Plasmoid.configuration.soundFillColor !== ""
+        color: isMask ? task.badgeContentColor(Plasmoid.configuration.soundContentColor, Plasmoid.configuration.soundFillColor, Kirigami.Theme.textColor) : "transparent"
 
         height: Math.round(Math.min(parent.height * audioStreamIconBox.indicatorScale, Kirigami.Units.iconSizes.smallMedium))
         width: height
