@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- The window count has its own colors (dark with a light number and border, or the reverse where a gray accent color would make it look like the unread badge), so it no longer looks like a number of unread messages
+- Fixed the list of windows sometimes opening too narrow to show any titles
+- Unread messages stay at the top right unless you move them. The sound badge moved to the bottom right to make room
+- Badges no longer overlap when an app has many unread messages or windows. A large number next to another badge gets smaller text, and is only shortened if it still does not fit
+- All three badges have the same height
+- The corner of each badge can be chosen in the settings, under Appearance
+
 ## 1.3.1
 
 - Its own picture also shows in the "Show Alternatives…" menu

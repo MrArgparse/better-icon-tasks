@@ -17,14 +17,10 @@ import org.kde.plasma.private.mpris as Mpris
 Item {
     id: audioStreamIconBox
 
-    width: Math.round(Math.min(Math.min(iconBox.width, iconBox.height) * 0.4, Kirigami.Units.iconSizes.smallMedium))
+    width: task.badgeSize
     height: width
-    anchors {
-        top: iconBox.top
-        right: iconBox.right
-        rightMargin: -2
-        topMargin: -2
-    }
+    x: iconBox.x + task.badgeX(Plasmoid.configuration.soundCorner, width)
+    y: iconBox.y + task.badgeY(Plasmoid.configuration.soundCorner)
 
     readonly property real indicatorScale: 0.75
 
@@ -163,7 +159,6 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        anchors.margins: -1
         radius: height / 2
         color: hoverHandler.hovered ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor
         border.width: 1
@@ -181,9 +176,6 @@ Item {
         id: audioStreamIcon
 
         // Need audio indicator twice, to keep iconBox in the center.
-        readonly property real requiredSpace: Math.min(iconBox.width, iconBox.height)
-            + Math.min(Math.min(iconBox.width, iconBox.height), Kirigami.Units.iconSizes.smallMedium) * 2
-
         source: "audio-volume-high-symbolic" + (Application.layoutDirection === Qt.RightToLeft ? "-rtl" : "")
         selected: tapHandler.pressed
 
@@ -194,53 +186,5 @@ Item {
             verticalCenter: parent.verticalCenter
             horizontalCenter: parent.horizontalCenter
         }
-
-        states: [
-            State {
-                name: "verticalIconsOnly"
-                when: false
-
-                PropertyChanges {
-                    audioStreamIconBox.anchors.rightMargin: Math.round(taskFrame.margins.right * indicatorScale)
-                }
-            },
-
-            State {
-                name: "horizontal"
-                when: frame.width > audioStreamIcon.requiredSpace
-
-                AnchorChanges {
-                    target: audioStreamIconBox
-
-                    anchors.top: undefined
-                    anchors.verticalCenter: frame.verticalCenter
-                }
-
-                PropertyChanges {
-                    audioStreamIconBox.width: Kirigami.Units.iconSizes.roundedIconSize(Math.min(Math.min(iconBox.width, iconBox.height), Kirigami.Units.iconSizes.smallMedium))
-                    audioStreamIcon.height: audioStreamIcon.parent.height
-                    audioStreamIcon.width: audioStreamIcon.parent.width
-                }
-            },
-
-            State {
-                name: "vertical"
-                when: frame.height > audioStreamIcon.requiredSpace
-
-                AnchorChanges {
-                    target: audioStreamIconBox
-
-                    anchors.right: undefined
-                    anchors.horizontalCenter: frame.horizontalCenter
-                }
-
-                PropertyChanges {
-                    audioStreamIconBox.anchors.topMargin: taskFrame.margins.top
-                    audioStreamIconBox.width: Kirigami.Units.iconSizes.roundedIconSize(Math.min(Math.min(iconBox.width, iconBox.height), Kirigami.Units.iconSizes.smallMedium))
-                    audioStreamIcon.height: audioStreamIcon.parent.height
-                    audioStreamIcon.width: audioStreamIcon.parent.width
-                }
-            }
-        ]
     }
 }

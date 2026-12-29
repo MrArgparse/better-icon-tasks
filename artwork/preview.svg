@@ -22,11 +22,11 @@
   </g>
   <use href="#play" x="26" y="96"/>
   <!-- window count -->
-  <circle cx="30" cy="157" r="17" fill="#171b22" stroke="#4db8f5" stroke-width="3.500"/>
-  <text x="30" y="165.500" font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="bold" font-size="24" text-anchor="middle" fill="#fff">3</text>
+  <circle cx="30" cy="157" r="17" fill="#171b22" stroke="#fcfcfc" stroke-width="3.500"/>
+  <text x="30" y="165.500" font-family="Noto Sans, DejaVu Sans, sans-serif" font-weight="bold" font-size="24" text-anchor="middle" fill="#fcfcfc">3</text>
   <!-- sound -->
-  <circle cx="88" cy="99" r="17" fill="#171b22" stroke="#4db8f5" stroke-width="3.500"/>
-  <use href="#spk" x="87.500" y="99" fill="#fff" stroke="#fff"/>
+  <circle cx="88" cy="157" r="17" fill="#171b22" stroke="#4db8f5" stroke-width="3.500"/>
+  <use href="#spk" x="87.500" y="157" fill="#fff" stroke="#fff"/>
   <!-- window list -->
   <rect x="122" y="72" width="118" height="112" rx="10" fill="#171b22" stroke="#46536a" stroke-width="2"/>
   <rect x="127" y="111" width="108" height="34" rx="6" fill="#2b5f86"/>

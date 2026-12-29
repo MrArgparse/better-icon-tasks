@@ -6,6 +6,7 @@ Main features:
 3. A more compact list. The rows take up less space, and each one has a close button.
 
 Also different:
+- Open windows, unread messages and sound each have a badge in their own corner, so they do not cover each other. You can choose the corners in the settings, under Appearance
 - Clicking a group opens the list by default
 - A clearer sound badge on the icon that appears sooner; click it to mute
 - The sound badge also works for groups of apps like SMPlayer, where each window is a separate process

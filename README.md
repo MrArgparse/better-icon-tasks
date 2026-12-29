@@ -6,6 +6,8 @@ An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only 
 
 ![Better Icon Tasks on a vertical panel: the window list on the left, thumbnails on the right](artwork/preview.png)
 
+![The three badges: unread messages at the top right, open windows at the bottom left, sound at the bottom right](artwork/badges.png)
+
 ## Main features
 
 1. **See how many windows are open.** Grouped icons show the number of open windows, like in Xfce, instead of just a "+".
@@ -14,6 +16,7 @@ An icons-only task manager for KDE Plasma 6.8, based on Plasma's own Icons-Only 
 
 Also different:
 
+- Open windows, unread messages and sound each have a badge in their own corner, so they do not cover each other. You can choose the corners in the settings, under Appearance.
 - Clicking a group opens the list by default.
 - A clearer sound badge that appears sooner. Click it to mute.
 - The sound badge also works for groups of apps like SMPlayer, where each window is a separate process.
@@ -45,6 +48,7 @@ To use it, right-click your current task manager, choose "Show Alternatives…" 
 
 ## Good to know
 
+- Unread badges come from the apps themselves. To hide them, turn off notification badges for the app in System Settings, under Notifications.
 - Browsers play the sound of all their windows from one process, so every window shows the speaker and muting one mutes them all.
 - Media players show the sound badge right away. Other sounds have to last 1.5 seconds first, so that notifications do not flash it.
 

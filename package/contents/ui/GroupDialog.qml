@@ -101,7 +101,13 @@ PlasmaCore.PopupPlasmaWindow {
     }
 
     // Not a binding: the window must not appear before visualParent is set
-    Component.onCompleted: visible = true
+    Component.onCompleted: {
+        // Measure the titles first: a window resized right after it appears sometimes
+        // keeps its old size, which was too narrow for any title
+        windowList.view.forceLayout();
+        windowList.measureText();
+        visible = true;
+    }
 
     onVisibleChanged: {
         if (visible) {

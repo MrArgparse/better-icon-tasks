@@ -70,6 +70,21 @@ PlasmaCore.ToolTipArea {
     readonly property bool smartLauncherEnabled: !inPopup
     property QtObject smartLauncherItem: null
 
+    // Shared by the three badges: window count, sound and unread messages
+    readonly property int badgeSize: Math.max(13, Math.round(Math.min(iconBox.width, iconBox.height) * 0.42))
+    // How far they stick out above and below the icon. More on thin panels, where two would not fit otherwise.
+    readonly property int badgeOverhang: Math.max(2, Math.ceil(badgeSize - iconBox.height / 2))
+    property Item windowCountBadge: null // set by GroupExpanderOverlay.qml
+
+    // Position in iconBox. Corners: 0 = top left, 1 = top right, 2 = bottom left, 3 = bottom right
+    function badgeX(corner: int, width: real): real {
+        const overhang = width > badgeSize ? 3 : 2; // wide ones need the room on thin panels
+        return corner % 2 === 0 ? -overhang : iconBox.width + overhang - width;
+    }
+    function badgeY(corner: int): real {
+        return corner < 2 ? -badgeOverhang : iconBox.height + badgeOverhang - badgeSize;
+    }
+
     property Item audioStreamIcon: null
     property var audioStreams: []
     property bool delayAudioStreamIndicator: false

@@ -32,6 +32,34 @@ KCMUtils.SimpleKCM {
     property alias cfg_forceStripes: forceStripes.checked
     property alias cfg_taskMaxWidth: taskMaxWidth.currentIndex
     property int cfg_iconSpacing: 0
+    property int cfg_windowCountCorner
+    property int cfg_soundCorner
+    property int cfg_unreadCorner
+
+    // Two badges cannot share a corner, so they swap places
+    function moveBadge(badge: string, corner: int): void {
+        const other = ["cfg_windowCountCorner", "cfg_soundCorner", "cfg_unreadCorner"]
+            .find(name => name !== badge && root[name] === corner);
+        if (other) {
+            root[other] = root[badge];
+        }
+        root[badge] = corner;
+    }
+
+    component CornerBox: QQC2.ComboBox {
+        required property string badge
+        model: [
+            i18nc("@item:inlistbox corner of an icon", "Top left"),
+            i18nc("@item:inlistbox corner of an icon", "Top right"),
+            i18nc("@item:inlistbox corner of an icon", "Bottom left"),
+            i18nc("@item:inlistbox corner of an icon", "Bottom right")
+        ]
+        currentIndex: root[badge]
+        onActivated: index => {
+            root.moveBadge(badge, index);
+            currentIndex = Qt.binding(() => root[badge]);
+        }
+    }
 
     Component.onCompleted: {
         /* Don't rely on bindings for checking the radiobuttons
@@ -195,6 +223,26 @@ KCMUtils.SimpleKCM {
             onActivated: index => {
                 root.cfg_iconSpacing = model[currentIndex]["spacing"];
             }
+        }
+
+        Item {
+            Kirigami.FormData.isSection: true
+        }
+
+        CornerBox {
+            badge: "cfg_windowCountCorner"
+            Kirigami.FormData.label: i18nc("@label:listbox where to show the badge", "Number of open windows:")
+        }
+
+        CornerBox {
+            badge: "cfg_unreadCorner"
+            Kirigami.FormData.label: i18nc("@label:listbox where to show the badge", "Unread messages:")
+        }
+
+        CornerBox {
+            badge: "cfg_soundCorner"
+            Kirigami.FormData.label: i18nc("@label:listbox where to show the badge", "Sound indicator:")
+            enabled: indicateAudioStreams.checked
         }
     }
 }
