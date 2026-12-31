@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Numbers in badges are properly centered
+
 ## 1.5.0
 
 - The fill, outline and number or symbol color of each badge can be chosen in the settings. Colors that are not chosen follow the theme and accent color, as before

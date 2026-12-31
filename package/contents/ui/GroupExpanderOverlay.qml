@@ -25,7 +25,7 @@ Rectangle {
     Component.onCompleted: task.windowCountBadge = badge
 
     height: task.badgeSize
-    width: task.badgeWidth(metrics.advanceWidth(number.text))
+    width: number.badgeWidth
     radius: height / 2
 
     // Dark with a light number in every theme, and without the accent color of the unread
@@ -40,19 +40,11 @@ Rectangle {
     border.width: 1
     border.color: task.badgeColor(Plasmoid.configuration.windowCountOutlineColor, numberColor)
 
-    FontMetrics {
-        id: metrics
-        font: number.font
-    }
-
-    Text {
+    BadgeNumber {
         id: number
-        anchors.centerIn: parent
-        text: badge.windowCount > 99 ? "99+" : badge.windowCount
-        textFormat: Text.PlainText
+        badgeTask: task
+        count: badge.windowCount
+        fullText: count > 99 ? "99+" : count
         color: task.badgeContentColor(Plasmoid.configuration.windowCountContentColor, Plasmoid.configuration.windowCountFillColor, badge.numberColor)
-        font.family: Kirigami.Theme.defaultFont.family
-        font.pixelSize: Math.round(badge.height * 0.72)
-        font.bold: true
     }
 }

@@ -18,7 +18,7 @@ Item {
 
     readonly property int corner: Plasmoid.configuration.unreadCorner
 
-    // Large numbers are made smaller, or else shortened, if another badge is next to this one
+    // Leaves room for a badge next to this one
     readonly property real availableWidth: {
         const beside = otherCorner => Math.floor(otherCorner / 2) === Math.floor(corner / 2);
         const room = iconBox.width + 5;
@@ -28,15 +28,6 @@ Item {
             return room - task.audioStreamIcon.width;
         }
         return Infinity;
-    }
-
-    function badgeWidth(text: string): real {
-        return task.badgeWidth(metrics.advanceWidth(text));
-    }
-
-    // How much smaller the text has to be to fit
-    function textScale(text: string): real {
-        return badgeWidth(text) <= availableWidth ? 1 : (availableWidth - task.badgePadding) / metrics.advanceWidth(text);
     }
 
     function fullText(): string {
@@ -49,13 +40,6 @@ Item {
         } else {
            return unreadCount.toLocaleString(Qt.locale(), 'f', 0);
         }
-    }
-
-    FontMetrics {
-        id: metrics
-        font.family: Kirigami.Theme.defaultFont.family
-        font.pixelSize: Math.round(task.badgeSize * 0.72)
-        font.bold: true
     }
 
     Item {
@@ -114,29 +98,19 @@ Item {
         visible: task.smartLauncherItem.countVisible
 
         height: task.badgeSize
-        width: Math.max(height, Math.min(root.badgeWidth(text), root.availableWidth))
+        width: label.badgeWidth
         radius: height / 2
         color: task.badgeColor(Plasmoid.configuration.unreadFillColor, Kirigami.ColorUtils.tintWithAlpha(Kirigami.Theme.backgroundColor, Kirigami.Theme.activeTextColor, 0.2))
         border.width: 1
         border.color: task.badgeColor(Plasmoid.configuration.unreadOutlineColor, Kirigami.Theme.activeTextColor)
 
-        Text {
+        BadgeNumber {
             id: label
-            anchors.centerIn: parent
-            text: badgeRect.text
-            textFormat: Text.PlainText
+            badgeTask: task
+            count: task.smartLauncherItem.count
+            fullText: root.fullText()
+            availableWidth: root.availableWidth
             color: task.badgeContentColor(Plasmoid.configuration.unreadContentColor, Plasmoid.configuration.unreadFillColor, Kirigami.Theme.textColor)
-            font.family: Kirigami.Theme.defaultFont.family
-            font.pixelSize: Math.floor(metrics.font.pixelSize * root.textScale(text))
-            font.bold: true
-        }
-
-        readonly property string text: {
-            const full = root.fullText();
-            const count = task.smartLauncherItem.count;
-            const shorter = count > 99 ? ["99+", "9+", "•"] : count > 9 ? ["9+", "•"] : [];
-            const texts = [full, ...shorter];
-            return texts.find(text => root.textScale(text) >= 0.7) ?? texts[texts.length - 1];
         }
     }
 }
